@@ -28,6 +28,15 @@ use playback/data readiness followed by a paint opportunity. If autoplay fails,
 the placeholder remains visible. YouTube and Vimeo embeds retain their existing
 loading behavior.
 
+## NYC bar explorer
+
+On mobile, the [NYC explorer](50-best/nyc.html) places the map above an independently
+scrolling venue list and uses the small viewport height to avoid browser-toolbar
+resize jumps. Marker styling is isolated from Mapbox positioning, and pinch
+gestures cancel long-press pin placement.
+Venue content lives in the HTML cards; the map reads each card's `data-rank`,
+`data-lat`, and `data-lng` attributes along with its text, image, and links.
+
 ## Local development
 
 1. Create a new repository based on the `aem-block-collection` template and add a mountpoint in the `fstab.yaml`

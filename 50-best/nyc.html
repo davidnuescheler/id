@@ -4,8 +4,25 @@
 <head>
   <title>NYC — North America's 50 Best Bars 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta property="og:title" content="NYC — North America's 50 Best Bars 2026">
   <meta name="description" content="Explorer for all 18 New York bars on the North America's 50 Best Bars 2026 list.">
+  <link rel="canonical" href="https://independentdrinker.com/50-best/nyc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Independent Drinker">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="NYC — North America's 50 Best Bars 2026">
+  <meta property="og:description" content="Explorer for all 18 New York bars on the North America's 50 Best Bars 2026 list.">
+  <meta property="og:url" content="https://independentdrinker.com/50-best/nyc.html">
+  <meta property="og:image" content="https://independentdrinker.com/50-best/50-best-nyc.png">
+  <meta property="og:image:secure_url" content="https://independentdrinker.com/50-best/50-best-nyc.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1536">
+  <meta property="og:image:height" content="1024">
+  <meta property="og:image:alt" content="Collage of photos from six top-ranked New York bars with 50 best NYC overlaid.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NYC — North America's 50 Best Bars 2026">
+  <meta name="twitter:description" content="Explorer for all 18 New York bars on the North America's 50 Best Bars 2026 list.">
+  <meta name="twitter:image" content="https://independentdrinker.com/50-best/50-best-nyc.png">
+  <meta name="twitter:image:alt" content="Collage of photos from six top-ranked New York bars with 50 best NYC overlaid.">
   <script src="/scripts/aem.js" type="module"></script>
   <script src="/scripts/scripts.js" type="module"></script>
   <link rel="stylesheet" href="/styles/styles.css">
@@ -33,21 +50,23 @@
 
     .explorer-wrap {
       display: grid;
-      grid-template-columns: 1fr;
-      grid-template-rows: 45vh 1fr;
+      grid-template:
+        "map" minmax(0, 45%)
+        "list" minmax(0, 1fr) / 1fr;
       height: calc(100vh - var(--header-height));
-      min-height: 500px;
+      height: calc(100svh - var(--header-height));
       isolation: isolate;
     }
 
     @media (width >= 900px) {
       .explorer-wrap {
-        grid-template-columns: minmax(360px, 420px) 1fr;
-        grid-template-rows: 1fr;
+        grid-template: "list map" 1fr / minmax(360px, 420px) 1fr;
+        min-height: 500px;
       }
     }
 
     #explorer-map {
+      grid-area: map;
       position: relative;
       z-index: 0;
       width: 100%;
@@ -55,7 +74,10 @@
     }
 
     .explorer-list {
+      grid-area: list;
+      min-height: 0;
       overflow-y: auto;
+      overscroll-behavior-y: contain;
       border-right: 1px solid var(--dark-color);
       background: var(--background-color);
     }
@@ -177,6 +199,15 @@
       max-width: 280px !important;
     }
 
+    #explorer-map .mapboxgl-ctrl-attrib-button {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 24px 24px;
+    }
+
     .mapboxgl-popup-content {
       font-family: var(--body-font-family);
       font-size: var(--body-font-size-xs);
@@ -220,8 +251,6 @@
 
     .marker-pin.top {
       background: #d4af37;
-      width: 36px;
-      height: 36px;
     }
 
     .marker-pin:hover {
@@ -238,7 +267,6 @@
 
     .marker-pin.active {
       transform: rotate(-45deg) scale(1.35);
-      z-index: 10;
       animation: marker-pulse 1.4s ease-out infinite;
     }
 
@@ -308,6 +336,11 @@
     .pin-status-text {
       color: #1865c2;
       font-weight: 500;
+    }
+
+    .pin-status[hidden],
+    .explorer-distance[hidden] {
+      display: none;
     }
 
     .pin-clear {
@@ -385,6 +418,305 @@
             <span class="pin-status-text">Sorted by distance from pin</span>
             <button type="button" class="pin-clear" id="pin-clear">Clear</button>
           </div>
+          <article class="explorer-bar" data-rank="1" data-lat="40.7314775" data-lng="-74.0024921">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank top">#1</span>
+                <span class="explorer-name">Sip &amp; Guzzle</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Sip%20%26%20Guzzle%2C%2029%20Cornelia%20St%2C%20West%20Village" target="_blank" rel="noopener">29 Cornelia St, West Village</a></span></p>
+              <p class="explorer-note">Top-ranked bar in North America. Japanese-influenced cocktails. Reservations strongly recommended. Open daily 4pm–1/2am.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.sipandguzzlenyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/sipandguzzlenyc/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/sip-and-guzzle/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Sip%20Guzzle-hero_NA50BB26-LIP.jpg" alt="Sip &amp; Guzzle" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="3" data-lat="40.7269233" data-lng="-73.9885382">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank top">#3</span>
+                <span class="explorer-name">Bar Snack</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20Snack%2C%2092%202nd%20Ave%2C%20East%20Village" target="_blank" rel="noopener">92 2nd Ave, East Village</a></span></p>
+              <p class="explorer-note">Tiny wood-lined spot punching above its weight. Walk-in friendly weekday afternoons. Open daily from 2pm.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.barsnacknyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/barsnack.nyc/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Bar%20Snack-hero_NA50BB26-LIP.jpg" alt="Bar Snack" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="4" data-lat="40.726376" data-lng="-73.9864745">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank top">#4</span>
+                <span class="explorer-name">Schmuck</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Schmuck%2C%2097%201st%20Ave%2C%20East%20Village" target="_blank" rel="noopener">97 1st Ave, East Village</a></span></p>
+              <p class="explorer-note">Cozy living-room vibe with serious martini focus. Closed Mondays. Open Tue–Sun 4pm–1am.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.schmucknyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/schmuck.ny/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/schmuck/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Schmuck_NA50BB26-LIP.jpg" alt="Schmuck" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="9" data-lat="40.7234473" data-lng="-73.9885737">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank top">#9</span>
+                <span class="explorer-name">Superbueno</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Superbueno%2C%2013%201st%20Ave%2C%20East%20Village" target="_blank" rel="noopener">13 1st Ave, East Village</a></span></p>
+              <p class="explorer-note">Mexican-influenced cocktails — the roasted corn sour and mole negroni are signatures. Open daily.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.superbuenonyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/superbuenonyc/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/superbueno/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Superbueno-hero_NA50BB26-LIP.jpg" alt="Superbueno" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="15" data-lat="40.7416326" data-lng="-73.9870711">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#15</span>
+                <span class="explorer-name">Clemente Bar</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Clemente%20Bar%2C%2011%20Madison%20Ave%2C%20NoMad" target="_blank" rel="noopener">11 Madison Ave, NoMad</a></span></p>
+              <p class="explorer-note">Daniel Humm&#39;s bar above Eleven Madison Park. Vegetarian bar snacks, cinematic interior. Open daily 5pm–1am. Reservations recommended.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.clementebar.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/theclementebar/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/clemente-bar/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Clemente%20Bar-hero_NA50BB26-LIP.jpg" alt="Clemente Bar" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="23" data-lat="40.7361286" data-lng="-73.9876467">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#23</span>
+                <span class="explorer-name">Martiny&#39;s</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Martiny&#39;s%2C%20121%20E%2017th%20St%2C%20Union%20Square" target="_blank" rel="noopener">121 E 17th St, Union Square</a></span></p>
+              <p class="explorer-note">Reservation-only Japanese-style martini bar in a townhouse. Try the Caprese or Tea Ceremony. Open daily 6pm–1am.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.martinys.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/martinys_nyc/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/martinys/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Martinys-hero_NA50BB26-LIP.jpg" alt="Martiny&#39;s" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="31" data-lat="40.7329799" data-lng="-74.0042594">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#31</span>
+                <span class="explorer-name">Angel&#39;s Share</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Angel&#39;s%20Share%2C%2045%20Grove%20St%2C%20West%20Village" target="_blank" rel="noopener">45 Grove St, West Village</a></span></p>
+              <p class="explorer-note">The legendary speakeasy. Walk-ins only — expect a wait. Closed Sun/Mon. Open Tue–Sat 5pm–midnight.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.angelssharenyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/angelssharenyc/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Angels%20Share-hero_NA50BB26-LIP.jpg" alt="Angel&#39;s Share" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="33" data-lat="40.7065047" data-lng="-74.0077715">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#33</span>
+                <span class="explorer-name">Overstory</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Overstory%2C%2070%20Pine%20St%2C%2064th%20floor%2C%20FiDi" target="_blank" rel="noopener">70 Pine St, 64th floor, FiDi</a></span></p>
+              <p class="explorer-note">Sweeping skyline views. Arrive 30–60 min before sunset to skip the worst of the queue. One-cocktail-per-person minimum.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.overstory-nyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/overstory/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/overstory/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Overstory-hero_NA50BB26-LIP.jpg" alt="Overstory" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="35" data-lat="40.719592" data-lng="-73.9904612">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#35</span>
+                <span class="explorer-name">Double Chicken Please</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Double%20Chicken%20Please%2C%20115%20Allen%20St%2C%20Lower%20East%20Side" target="_blank" rel="noopener">115 Allen St, Lower East Side</a></span></p>
+              <p class="explorer-note">Two rooms: front (Free Range) is walk-in cocktails &amp; chicken, back (Coop) is reservation-only tasting experience. Closed Mondays.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://doublechickenplease.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/doublechickenpleasenyc/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/double-chicken-please/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/DCP-2_NA50BB26-LIP.JPG" alt="Double Chicken Please" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="36" data-lat="40.7141979" data-lng="-73.9556832">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#36</span>
+                <span class="explorer-name">Bar Madonna</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Bar%20Madonna%2C%20367%20Metropolitan%20Ave%2C%20Williamsburg%20(Brooklyn)" target="_blank" rel="noopener">367 Metropolitan Ave, Williamsburg (Brooklyn)</a></span></p>
+              <p class="explorer-note">The smashed meatball parm and ossobuco croquettes are as much a draw as the cocktails. Open daily.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://barmadonna.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/barmadonnabk/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Bar%20Madonna-hero_NA50BB26-LIP.jpg" alt="Bar Madonna" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="37" data-lat="40.718882" data-lng="-73.99138">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#37</span>
+                <span class="explorer-name">Attaboy</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Attaboy%2C%20134%20Eldridge%20St%2C%20Lower%20East%20Side" target="_blank" rel="noopener">134 Eldridge St, Lower East Side</a></span></p>
+              <p class="explorer-note">No menu — tell the bartender what you like. Open daily until 3am. Walk-in only, expect a wait.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://attaboy.us/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/attaboy134/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/attaboy/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Attaboy-hero_NA50BB26-LIP.jpg" alt="Attaboy" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="40" data-lat="40.7142687" data-lng="-73.9616646">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#40</span>
+                <span class="explorer-name">Maison Premiere</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Maison%20Premiere%2C%20298%20Bedford%20Ave%2C%20Williamsburg%20(Brooklyn)" target="_blank" rel="noopener">298 Bedford Ave, Williamsburg (Brooklyn)</a></span></p>
+              <p class="explorer-note">Oyster + absinthe bar with an enchanting backyard. Great for a long, lingering visit. Open daily from noon (10am weekends).</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://maisonpremiere.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/maisonpremiere/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/maison-premiere/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Maison%20Premiere-hero_NA50BB26-LIP.jpg" alt="Maison Premiere" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="45" data-lat="40.7334346" data-lng="-74.0061109">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#45</span>
+                <span class="explorer-name">Employees Only</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Employees%20Only%2C%20510%20Hudson%20St%2C%20West%20Village" target="_blank" rel="noopener">510 Hudson St, West Village</a></span></p>
+              <p class="explorer-note">Late-night classic — open until 4am every night. Tableside steak tartare and a midnight burlesque show.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.employeesonlynyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/employeesonlyny/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Employees%20Only-hero_NA50BB26-LIP.jpg" alt="Employees Only" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="52" data-lat="40.7342547" data-lng="-74.0064852">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#52</span>
+                <span class="explorer-name">Katana Kitten</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Katana%20Kitten%2C%20531%20Hudson%20St%2C%20West%20Village" target="_blank" rel="noopener">531 Hudson St, West Village</a></span></p>
+              <p class="explorer-note">Japanese-American highballs and bar snacks. Two doors down from Employees Only — easy to pair.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.katanakitten.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/katanakitten_nyc/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/katana-kitten/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/KatanaKitten-Interior-JohnShyloski-2_NA50BB26-51-100-LIP.jpg" alt="Katana Kitten" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="58" data-lat="40.7352026" data-lng="-74.0062505">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#58</span>
+                <span class="explorer-name">Dante</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Dante%2C%20551%20Hudson%20St%2C%20West%20Village" target="_blank" rel="noopener">551 Hudson St, West Village</a></span></p>
+              <p class="explorer-note">All-day spot with legendary negronis. Open from 10am — great for an aperitivo or a meal.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.dante-nyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/dantenewyorkcity/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Dante%20Negroni_NA50BB26-51-100-LIP.jpg" alt="Dante" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="66" data-lat="40.7447717" data-lng="-73.9834136">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#66</span>
+                <span class="explorer-name">Seed Library</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Seed%20Library%2C%2051%20E%2030th%20St%2C%20NoMad%20(Hotel%20Park%20Ave)" target="_blank" rel="noopener">51 E 30th St, NoMad (Hotel Park Ave)</a></span></p>
+              <p class="explorer-note">Mr Lyan&#39;s NYC outpost — &#39;70s conversation-pit vibe, lacto/koji-fermented cocktails. Closed Mondays.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.seedlibrarynyc.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/seedlibrarynyc/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Seed%20library%20nyc_NA50BB26-51-100-LIP.jpg" alt="Seed Library" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="71" data-lat="40.7450774" data-lng="-73.9877319">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#71</span>
+                <span class="explorer-name">The Portrait Bar</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=The%20Portrait%20Bar%2C%201%20W%2028th%20St%2C%20NoMad%20(The%20Fifth%20Avenue%20Hotel)" target="_blank" rel="noopener">1 W 28th St, NoMad (The Fifth Avenue Hotel)</a></span></p>
+              <p class="explorer-note">Neighborhood-themed cocktails (Mapo District, Marrakesh, etc.). Reservations a must. Open daily.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://www.theportraitbar.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/theportraitbarnyc/" target="_blank" rel="noopener">Instagram</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/The%20Portrait%20Bar_NA50BB26-51-100-LIP.jpeg" alt="The Portrait Bar" width="90" height="90" loading="lazy">
+          </article>
+          <article class="explorer-bar" data-rank="77" data-lat="40.7407505" data-lng="-73.9931495">
+            <div class="explorer-bar-text">
+              <div class="explorer-bar-head">
+                <span class="explorer-rank">#77</span>
+                <span class="explorer-name">Shinji&#39;s</span>
+                <span class="explorer-distance" hidden></span>
+              </div>
+              <p class="explorer-address"><span><a class="address-link" href="https://www.google.com/maps/search/?api=1&amp;query=Shinji&#39;s%2C%2037%20W%2020th%20St%2C%20Flatiron" target="_blank" rel="noopener">37 W 20th St, Flatiron</a></span></p>
+              <p class="explorer-note">Theatrical speakeasy with liquid-nitrogen flourishes. 90-minute reservation cap. Closed Mondays.</p>
+              <div class="bar-links">
+                <a class="bar-link" href="https://shinjisbar.com/" target="_blank" rel="noopener">Website</a>
+                <a class="bar-link" href="https://www.instagram.com/shinjisbar/" target="_blank" rel="noopener">Instagram</a>
+                <a class="bar-link" href="https://vinepair.com/the-buildout/shinjis/" target="_blank" rel="noopener">Buildout</a>
+              </div>
+            </div>
+            <img class="explorer-thumb" src="https://www.theworlds50best.com/stories/filestore/jpg/Shinjis-credit%20Joanna%20Lin_NA50BB26-51-100-LIP.jpg" alt="Shinji&#39;s" width="90" height="90" loading="lazy">
+          </article>
         </aside>
         <div id="explorer-map"></div>
       </div>
@@ -396,57 +728,31 @@
   <script type="module">
     import { fetchPlaceholders } from '/scripts/aem.js';
 
-    const IMG_BASE = 'https://www.theworlds50best.com/stories/filestore/jpg/';
-
-    const BARS = [
-      { rank: 1, top: true, name: 'Sip & Guzzle', address: '29 Cornelia St, West Village', note: 'Top-ranked bar in North America. Japanese-influenced cocktails. Reservations strongly recommended. Open daily 4pm–1/2am.', lat: 40.7314775, lng: -74.0024921, img: 'Sip Guzzle-hero_NA50BB26-LIP.jpg', website: 'https://www.sipandguzzlenyc.com/', instagram: 'https://www.instagram.com/sipandguzzlenyc/', buildout: 'https://vinepair.com/the-buildout/sip-and-guzzle/' },
-      { rank: 3, top: true, name: 'Bar Snack', address: '92 2nd Ave, East Village', note: 'Tiny wood-lined spot punching above its weight. Walk-in friendly weekday afternoons. Open daily from 2pm.', lat: 40.7269233, lng: -73.9885382, img: 'Bar Snack-hero_NA50BB26-LIP.jpg', website: 'https://www.barsnacknyc.com/', instagram: 'https://www.instagram.com/barsnack.nyc/', buildout: null },
-      { rank: 4, top: true, name: 'Schmuck', address: '97 1st Ave, East Village', note: 'Cozy living-room vibe with serious martini focus. Closed Mondays. Open Tue–Sun 4pm–1am.', lat: 40.726376, lng: -73.9864745, img: 'Schmuck_NA50BB26-LIP.jpg', website: 'https://www.schmucknyc.com/', instagram: 'https://www.instagram.com/schmuck.ny/', buildout: 'https://vinepair.com/the-buildout/schmuck/' },
-      { rank: 9, top: true, name: 'Superbueno', address: '13 1st Ave, East Village', note: 'Mexican-influenced cocktails — the roasted corn sour and mole negroni are signatures. Open daily.', lat: 40.7234473, lng: -73.9885737, img: 'Superbueno-hero_NA50BB26-LIP.jpg', website: 'https://www.superbuenonyc.com/', instagram: 'https://www.instagram.com/superbuenonyc/', buildout: 'https://vinepair.com/the-buildout/superbueno/' },
-      { rank: 15, name: 'Clemente Bar', address: '11 Madison Ave, NoMad', note: "Daniel Humm's bar above Eleven Madison Park. Vegetarian bar snacks, cinematic interior. Open daily 5pm–1am. Reservations recommended.", lat: 40.7416326, lng: -73.9870711, img: 'Clemente Bar-hero_NA50BB26-LIP.jpg', website: 'https://www.clementebar.com/', instagram: 'https://www.instagram.com/theclementebar/', buildout: 'https://vinepair.com/the-buildout/clemente-bar/' },
-      { rank: 23, name: "Martiny's", address: '121 E 17th St, Union Square', note: 'Reservation-only Japanese-style martini bar in a townhouse. Try the Caprese or Tea Ceremony. Open daily 6pm–1am.', lat: 40.7361286, lng: -73.9876467, img: 'Martinys-hero_NA50BB26-LIP.jpg', website: 'https://www.martinys.com/', instagram: 'https://www.instagram.com/martinys_nyc/', buildout: 'https://vinepair.com/the-buildout/martinys/' },
-      { rank: 31, name: "Angel's Share", address: '45 Grove St, West Village', note: 'The legendary speakeasy. Walk-ins only — expect a wait. Closed Sun/Mon. Open Tue–Sat 5pm–midnight.', lat: 40.7329799, lng: -74.0042594, img: 'Angels Share-hero_NA50BB26-LIP.jpg', website: 'https://www.angelssharenyc.com/', instagram: 'https://www.instagram.com/angelssharenyc/', buildout: null },
-      { rank: 33, name: 'Overstory', address: '70 Pine St, 64th floor, FiDi', note: 'Sweeping skyline views. Arrive 30–60 min before sunset to skip the worst of the queue. One-cocktail-per-person minimum.', lat: 40.7065047, lng: -74.0077715, img: 'Overstory-hero_NA50BB26-LIP.jpg', website: 'https://www.overstory-nyc.com/', instagram: 'https://www.instagram.com/overstory/', buildout: 'https://vinepair.com/the-buildout/overstory/' },
-      { rank: 35, name: 'Double Chicken Please', address: '115 Allen St, Lower East Side', note: 'Two rooms: front (Free Range) is walk-in cocktails & chicken, back (Coop) is reservation-only tasting experience. Closed Mondays.', lat: 40.719592, lng: -73.9904612, img: 'DCP-2_NA50BB26-LIP.JPG', website: 'https://doublechickenplease.com/', instagram: 'https://www.instagram.com/doublechickenpleasenyc/', buildout: 'https://vinepair.com/the-buildout/double-chicken-please/' },
-      { rank: 36, name: 'Bar Madonna', address: '367 Metropolitan Ave, Williamsburg (Brooklyn)', note: 'The smashed meatball parm and ossobuco croquettes are as much a draw as the cocktails. Open daily.', lat: 40.7141979, lng: -73.9556832, img: 'Bar Madonna-hero_NA50BB26-LIP.jpg', website: 'https://barmadonna.com/', instagram: 'https://www.instagram.com/barmadonnabk/', buildout: null },
-      { rank: 37, name: 'Attaboy', address: '134 Eldridge St, Lower East Side', note: 'No menu — tell the bartender what you like. Open daily until 3am. Walk-in only, expect a wait.', lat: 40.718882, lng: -73.99138, img: 'Attaboy-hero_NA50BB26-LIP.jpg', website: 'https://attaboy.us/', instagram: 'https://www.instagram.com/attaboy134/', buildout: 'https://vinepair.com/the-buildout/attaboy/' },
-      { rank: 40, name: 'Maison Premiere', address: '298 Bedford Ave, Williamsburg (Brooklyn)', note: 'Oyster + absinthe bar with an enchanting backyard. Great for a long, lingering visit. Open daily from noon (10am weekends).', lat: 40.7142687, lng: -73.9616646, img: 'Maison Premiere-hero_NA50BB26-LIP.jpg', website: 'https://maisonpremiere.com/', instagram: 'https://www.instagram.com/maisonpremiere/', buildout: 'https://vinepair.com/the-buildout/maison-premiere/' },
-      { rank: 45, name: 'Employees Only', address: '510 Hudson St, West Village', note: 'Late-night classic — open until 4am every night. Tableside steak tartare and a midnight burlesque show.', lat: 40.7334346, lng: -74.0061109, img: 'Employees Only-hero_NA50BB26-LIP.jpg', website: 'https://www.employeesonlynyc.com/', instagram: 'https://www.instagram.com/employeesonlyny/', buildout: null },
-      { rank: 52, name: 'Katana Kitten', address: '531 Hudson St, West Village', note: 'Japanese-American highballs and bar snacks. Two doors down from Employees Only — easy to pair.', lat: 40.7342547, lng: -74.0064852, img: 'KatanaKitten-Interior-JohnShyloski-2_NA50BB26-51-100-LIP.jpg', website: 'https://www.katanakitten.com/', instagram: 'https://www.instagram.com/katanakitten_nyc/', buildout: 'https://vinepair.com/the-buildout/katana-kitten/' },
-      { rank: 58, name: 'Dante', address: '551 Hudson St, West Village', note: 'All-day spot with legendary negronis. Open from 10am — great for an aperitivo or a meal.', lat: 40.7352026, lng: -74.0062505, img: 'Dante Negroni_NA50BB26-51-100-LIP.jpg', website: 'https://www.dante-nyc.com/', instagram: 'https://www.instagram.com/dantenewyorkcity/', buildout: null },
-      { rank: 66, name: 'Seed Library', address: '51 E 30th St, NoMad (Hotel Park Ave)', note: "Mr Lyan's NYC outpost — '70s conversation-pit vibe, lacto/koji-fermented cocktails. Closed Mondays.", lat: 40.7447717, lng: -73.9834136, img: 'Seed library nyc_NA50BB26-51-100-LIP.jpg', website: 'https://www.seedlibrarynyc.com/', instagram: 'https://www.instagram.com/seedlibrarynyc/', buildout: null },
-      { rank: 71, name: 'The Portrait Bar', address: '1 W 28th St, NoMad (The Fifth Avenue Hotel)', note: 'Neighborhood-themed cocktails (Mapo District, Marrakesh, etc.). Reservations a must. Open daily.', lat: 40.7450774, lng: -73.9877319, img: 'The Portrait Bar_NA50BB26-51-100-LIP.jpeg', website: 'https://www.theportraitbar.com/', instagram: 'https://www.instagram.com/theportraitbarnyc/', buildout: null },
-      { rank: 77, name: "Shinji's", address: '37 W 20th St, Flatiron', note: 'Theatrical speakeasy with liquid-nitrogen flourishes. 90-minute reservation cap. Closed Mondays.', lat: 40.7407505, lng: -73.9931495, img: 'Shinjis-credit Joanna Lin_NA50BB26-51-100-LIP.jpg', website: 'https://shinjisbar.com/', instagram: 'https://www.instagram.com/shinjisbar/', buildout: 'https://vinepair.com/the-buildout/shinjis/' },
-    ];
-
-    function linksHtml(bar) {
-      const links = [];
-      if (bar.website) links.push(`<a class="bar-link" href="${bar.website}" target="_blank" rel="noopener">Website</a>`);
-      if (bar.instagram) links.push(`<a class="bar-link" href="${bar.instagram}" target="_blank" rel="noopener">Instagram</a>`);
-      if (bar.buildout) links.push(`<a class="bar-link" href="${bar.buildout}" target="_blank" rel="noopener">Buildout</a>`);
-      return links.length ? `<div class="bar-links">${links.join('')}</div>` : '';
-    }
-
-    function gmapsUrl(bar) {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${bar.name}, ${bar.address}`)}`;
-    }
+    const BARS = [...document.querySelectorAll('#explorer-list > .explorer-bar')].map((card) => ({
+      rank: Number(card.dataset.rank),
+      top: card.querySelector('.explorer-rank').classList.contains('top'),
+      name: card.querySelector('.explorer-name').textContent.trim(),
+      address: card.querySelector('.explorer-address').textContent.trim(),
+      note: card.querySelector('.explorer-note').textContent.trim(),
+      lat: Number(card.dataset.lat),
+      lng: Number(card.dataset.lng),
+      img: card.querySelector('.explorer-thumb')?.src || '',
+      links: card.querySelector('.bar-links').innerHTML,
+      card,
+    }));
 
     const isMobile = () => window.matchMedia('(max-width: 899px)').matches;
+
+    function escapeHTML(s) {
+      return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
 
     function popupContent(bar) {
       if (isMobile()) {
         return `<div class="popup-mini">#${bar.rank} ${escapeHTML(bar.name)}</div>`;
       }
-      const popupImg = bar.img ? `<img class="popup-img" src="${imgUrl(bar.img)}" alt="${escapeHTML(bar.name)}" loading="lazy">` : '';
-      return `${popupImg}<div class="popup-body"><strong>#${bar.rank} ${escapeHTML(bar.name)}</strong>${escapeHTML(bar.address)}<br><br>${escapeHTML(bar.note)}${linksHtml(bar)}</div>`;
-    }
-
-    function imgUrl(filename) {
-      return IMG_BASE + encodeURIComponent(filename);
-    }
-
-    function escapeHTML(s) {
-      return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const popupImg = bar.img ? `<img class="popup-img" src="${escapeHTML(bar.img)}" alt="${escapeHTML(bar.name)}" loading="lazy">` : '';
+      return `${popupImg}<div class="popup-body"><strong>#${bar.rank} ${escapeHTML(bar.name)}</strong>${escapeHTML(bar.address)}<br><br>${escapeHTML(bar.note)}${bar.links}</div>`;
     }
 
     function haversineMiles(lat1, lng1, lat2, lng2) {
@@ -493,11 +799,12 @@
       const map = new mapboxgl.Map({
         container: 'explorer-map',
         style: 'mapbox://styles/mapbox/light-v11',
+        attributionControl: false,
         bounds,
         fitBoundsOptions: { padding: 60 },
       });
 
-      map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+      map.addControl(new mapboxgl.AttributionControl({ compact: true }), 'bottom-right');
 
       const list = document.getElementById('explorer-list');
       const markers = {};
@@ -510,16 +817,37 @@
         const card = cards[rank];
         if (card) {
           card.classList.add('active');
-          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          const listRect = list.getBoundingClientRect();
+          const cardRect = card.getBoundingClientRect();
+          const header = list.querySelector('.explorer-list-header');
+          const status = document.getElementById('pin-status');
+          const stickyHeight = (isMobile() ? 0 : header.offsetHeight)
+            + (status.hidden ? 0 : status.offsetHeight);
+          const visibleTop = listRect.top + stickyHeight;
+          const delta = cardRect.top < visibleTop
+            ? cardRect.top - visibleTop
+            : Math.max(0, cardRect.bottom - listRect.bottom);
+          if (delta) {
+            list.scrollBy({
+              top: delta,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'auto' : 'smooth',
+            });
+          }
         }
       }
 
-      BARS.forEach((bar) => {
+      BARS.forEach((bar, index) => {
         const el = document.createElement('div');
-        el.className = `marker-pin${bar.top ? ' top' : ''}`;
-        el.innerHTML = `<span>${bar.rank}</span>`;
+        el.className = 'marker-wrapper';
+        const markerZIndex = String(BARS.length - index);
+        el.style.zIndex = markerZIndex;
+        const pin = document.createElement('div');
+        pin.className = `marker-pin${bar.top ? ' top' : ''}`;
+        pin.innerHTML = `<span>${bar.rank}</span>`;
+        el.append(pin);
 
-        const popup = new mapboxgl.Popup({ offset: bar.top ? 24 : 20, closeButton: false })
+        const popup = new mapboxgl.Popup({ offset: 20, closeButton: false })
           .setHTML(popupContent(bar));
 
         const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
@@ -530,30 +858,21 @@
         popup.on('open', () => {
           popup.setHTML(popupContent(bar));
           el.classList.add('active');
+          el.style.zIndex = String(BARS.length + 1);
+          pin.classList.add('active');
         });
-        popup.on('close', () => el.classList.remove('active'));
+        popup.on('close', () => {
+          el.classList.remove('active');
+          el.style.zIndex = markerZIndex;
+          pin.classList.remove('active');
+        });
 
         el.addEventListener('click', () => selectBar(bar.rank));
 
         markers[bar.rank] = marker;
         popups[bar.rank] = popup;
 
-        const card = document.createElement('div');
-        card.className = 'explorer-bar';
-        card.dataset.rank = bar.rank;
-        card.innerHTML = `
-          <div class="explorer-bar-text">
-            <div class="explorer-bar-head">
-              <span class="explorer-rank${bar.top ? ' top' : ''}">#${bar.rank}</span>
-              <span class="explorer-name">${escapeHTML(bar.name)}</span>
-              <span class="explorer-distance" hidden></span>
-            </div>
-            <p class="explorer-address"><a class="address-link" href="${gmapsUrl(bar)}" target="_blank" rel="noopener">${escapeHTML(bar.address)}</a></p>
-            <p class="explorer-note">${escapeHTML(bar.note)}</p>
-            ${linksHtml(bar)}
-          </div>
-          ${bar.img ? `<img class="explorer-thumb" src="${imgUrl(bar.img)}" alt="${escapeHTML(bar.name)}" loading="lazy">` : ''}
-        `;
+        const { card } = bar;
         card.addEventListener('click', (e) => {
           if (e.target.closest('a')) return;
           selectBar(bar.rank);
@@ -562,7 +881,6 @@
           marker.togglePopup();
           activePopup = popup;
         });
-        list.appendChild(card);
         cards[bar.rank] = card;
       });
 
@@ -631,7 +949,13 @@
       const canvas = map.getCanvasContainer();
       let touchTimer = null;
       let touchStart = null;
+      const cancelTouch = () => {
+        if (touchTimer) clearTimeout(touchTimer);
+        touchTimer = null;
+        touchStart = null;
+      };
       canvas.addEventListener('touchstart', (e) => {
+        cancelTouch();
         if (e.touches.length !== 1) return;
         const t = e.touches[0];
         touchStart = { x: t.clientX, y: t.clientY };
@@ -645,18 +969,16 @@
         }, 600);
       }, { passive: true });
       canvas.addEventListener('touchmove', (e) => {
+        if (e.touches.length !== 1) {
+          cancelTouch();
+          return;
+        }
         if (!touchStart || !touchTimer) return;
         const t = e.touches[0];
         if (Math.hypot(t.clientX - touchStart.x, t.clientY - touchStart.y) > 8) {
-          clearTimeout(touchTimer);
-          touchTimer = null;
+          cancelTouch();
         }
       }, { passive: true });
-      const cancelTouch = () => {
-        if (touchTimer) clearTimeout(touchTimer);
-        touchTimer = null;
-        touchStart = null;
-      };
       canvas.addEventListener('touchend', cancelTouch, { passive: true });
       canvas.addEventListener('touchcancel', cancelTouch, { passive: true });
 
